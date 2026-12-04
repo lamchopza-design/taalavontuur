@@ -36,6 +36,7 @@ function Adventure({ signedIn, ready }: { signedIn: boolean; ready: boolean }) {
   const [audioHint, setAudioHint] = useState("");
   const [saved, setSaved] = useState(false);
   const prompt = useRef<HTMLHeadingElement>(null);
+  const wordAudio = useRef<HTMLAudioElement>(null);
   const card = cards[step];
   const right = answer === card.letter;
   useEffect(() => {
@@ -99,28 +100,21 @@ function Adventure({ signedIn, ready }: { signedIn: boolean; ready: boolean }) {
     setSaved(false);
     change("lesson");
   }
-  function listen() {
-    if (!("speechSynthesis" in window)) {
-      setAudioHint("Ask a grown-up to say the word with you.");
-      return;
+  async function listen() {
+    const audio = wordAudio.current;
+    if (!audio) return;
+    setAudioHint("");
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+    } catch (error) {
+      if (
+        wordAudio.current === audio &&
+        !(error instanceof DOMException && error.name === "AbortError")
+      ) {
+        setAudioHint("The word couldn’t play. Tap Hear the word to try again.");
+      }
     }
-    const voice = speechSynthesis
-      .getVoices()
-      .find((v) => v.localService && /^af(?:[-_]|$)/i.test(v.lang));
-    if (!voice) {
-      setAudioHint(
-        "This device has no local Afrikaans voice. Ask a grown-up to say the word with you.",
-      );
-      return;
-    }
-    const utterance = new SpeechSynthesisUtterance(card.word);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = 0.8;
-    utterance.onerror = () =>
-      setAudioHint("Ask a grown-up to say the word with you.");
-    speechSynthesis.cancel();
-    speechSynthesis.speak(utterance);
   }
   async function save() {
     if (!learner || !family) return;
@@ -312,6 +306,12 @@ function Adventure({ signedIn, ready }: { signedIn: boolean; ready: boolean }) {
           <p>
             <span lang="af">{card.word}</span> means {card.meaning}.
           </p>
+          <audio
+            key={card.word}
+            ref={wordAudio}
+            src={`/audio/${card.word}.mp3`}
+            preload="auto"
+          />
           <button className="quiet" onClick={listen}>
             Hear the word
           </button>

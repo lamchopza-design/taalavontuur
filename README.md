@@ -1,6 +1,6 @@
 # TaalAvontuur
 
-An Afrikaans learning trail for beginner readers. Guest explorers can complete a three-word first-sound lesson. Signed-in families can choose springbok or meerkat and save a completion star for each explorer. Sound playback uses an installed local Afrikaans voice when available.
+An Afrikaans learning trail for beginner readers. Guest explorers can complete a three-word first-sound lesson. Signed-in families can choose springbok or meerkat and save a completion star for each explorer. The first lesson bundles Afrikaans word audio generated with eSpeak NG. The clips play on devices without an installed Afrikaans voice and are cached for offline use.
 
 ## Run locally
 
