@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  color-scheme: light;
+  --ink: #173e35;
+  --pine: #21654e;
+  --line: #cddacf;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7faf4;
+  color: var(--ink);
+  font:
+    17px/1.55 ui-rounded,
+    "Trebuchet MS",
+    system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 900;
+  font-size: clamp(18px, 4vw, 25px);
+  letter-spacing: -0.05em;
+}
+.brand img {
+  border-radius: 11px;
+}
+.hero,
+.panel {
+  border-radius: 23px;
+  margin-bottom: 18px;
+  padding: clamp(22px, 6vw, 42px);
+}
+.hero {
+  background: #d9eedc;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 60px;
+}
+.hero p,
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 80%;
+}
+.hero p:first-child,
+.eyebrow {
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 0.11em;
+}
+.hills {
+  position: absolute;
+  inset: auto 0 0;
+  height: 36%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hills:before {
+  content: "";
+  position: absolute;
+  background: #f5bb60;
+  width: 65px;
+  height: 65px;
+  border-radius: 100%;
+  right: 12%;
+  bottom: 23%;
+}
+.hills i,
+.hills b {
+  display: block;
+  width: 85%;
+  height: 100%;
+  border-radius: 50% 50% 0 0;
+  background: #8ec49e;
+  position: absolute;
+  right: -20%;
+  bottom: -32%;
+  transform: rotate(-8deg);
+}
+.hills b {
+  background: #58946c;
+  right: -40%;
+  bottom: -55%;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 0 #dce5da;
+}
+h1,
+h2,
+h3 {
+  font-weight: 850;
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  margin: 0.35em 0;
+}
+h1 {
+  font-size: clamp(32px, 6vw, 50px);
+}
+h2 {
+  font-size: 36px;
+}
+h3 {
+  font-size: 24px;
+  margin-top: 1em;
+}
+p {
+  margin: 0.5em 0;
+}
+small {
+  display: block;
+  font-size: 14px;
+  color: #496454;
+  margin: 0.55em 0;
+}
+.tiles,
+.choices,
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.tiles span,
+.choices button {
+  min-width: 55px;
+  text-align: center;
+  border-radius: 15px;
+  font-size: 30px;
+  font-weight: bold;
+  padding: 7px;
+  background: #fff0bd;
+}
+.tiles span:nth-child(2) {
+  background: #d8eee4;
+}
+.tiles span:nth-child(3) {
+  background: #fee2cf;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  font-weight: bold;
+  border-radius: 13px;
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.primary {
+  background: var(--pine);
+  color: white;
+  box-shadow: 0 3px 0 #123d30;
+  margin: 10px 0;
+}
+.quiet {
+  border: 1px solid var(--line);
+  background: white;
+}
+.choices button {
+  border: 2px solid #b6cdb9;
+}
+.choices .chosen {
+  border-color: var(--pine);
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #bc6819;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+.lesson {
+  text-align: center;
+}
+.lesson .choices {
+  justify-content: center;
+}
+.picture {
+  font-size: 75px;
+  margin: 12px auto;
+}
+.lesson .primary {
+  display: block;
+  margin: 14px auto;
+}
+.lesson h1 {
+  font-size: clamp(29px, 5vw, 39px);
+}
+progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--pine);
+}
+summary {
+  font-size: 20px;
+  font-weight: bold;
+}
+ol {
+  list-style: decimal;
+  padding-left: 28px;
+}
+li {
+  margin: 8px 0;
+}
+li small {
+  display: inline;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 16px 0;
+}
+input {
+  display: block;
+  border: 1px solid #789682;
+  border-radius: 10px;
+  padding: 9px;
+  width: 100%;
+  font-size: 18px;
+}
+form {
+  max-width: 28rem;
+}
